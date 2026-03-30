@@ -14,9 +14,11 @@ config({ path: "./.env" });
 
 dbConnection();
 
+const FRONTEND_URLS = [process.env.FRONTEND_URL, "http://localhost:5174"];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: FRONTEND_URLS,
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
     allowedHeaders: ["Content-Type", "Authorization"],

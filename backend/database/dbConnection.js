@@ -3,7 +3,7 @@ import mongoose from "mongoose"; //just mongoose import!
 //Database connection here!
 const dbConnection = () => {
   mongoose
-    .connect(process.env.DB_URL, {
+    .connect(process.env.MONGO_URI, {
       dbName: "Job_Portal",
     })
     .then(() => {
